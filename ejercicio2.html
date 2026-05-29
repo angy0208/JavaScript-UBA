@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de Fundamentos JavaScript</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <header>
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link" aria-current="page" href="index.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="ejercicio1.html">Ejercicio 1</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="ejercicio2.html">Ejercicio 2</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="ejercicio3.html">Ejercicio 3</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="Ejercicio4/ejercicio4.html">Ejercicio 4</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="Ejercicio5/ejercicio5.html">Ejercicio 5</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="Ejercicio6/ejercicio6.html">Ejercicio 6</a>
+            </li>
+        </ul>
+    </header>
+    <main>
+        <div class="container p-5">
+            <form>
+                <div class="mb-3">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" class="form-control" id="nombre">
+                    <small id="advertenciaNombre" class="form-text text-muted"></small>
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputEmail1">Email address</label>
+                    <input type="text" class="form-control" id="email" aria-describedby="emailHelp" placeholder="Enter email">
+                    <small id="advertenciaEmail" class="form-text text-muted"></small>
+                </div>
+                <div class="mb-3">
+                    <label for="edad">Edad:</label>
+                    <input type="number" class="form-control" id="edad">
+                    <small id="advertenciaEdad" class="form-text text-muted"></small>
+                </div>
+                <div class="d-grid gap-5 col-3">
+                    <button onclick="validar(event)"  type="submit" class="btn btn-primary">Enviar</button>
+                </div>
+            </form>
+        </div>
+    </main>
+    <footer>
+        <div class="container p-5">
+            <a href="index.html">Volver al inicio</a>
+        </div>
+    </footer>
+    <script>
+        function validar(event){
+            //Evita que el formulario se recargue automáticamente al enviar
+            event.preventDefault();
+            //Obtiene el valor del campo nombre y elimina espacios
+            let nombre = document.getElementById('nombre').value.trim();
+            //Obtiene el valor del campo email y elimina espacios
+            let email = document.getElementById('email').value.trim();
+            //Obtiene el valor del campo edad y elimina espacios
+            let edad = document.getElementById('edad').value.trim();
+            //Elemento donde se mostrará error del nombre
+            let mensajeNombre = document.getElementById('advertenciaNombre');
+            //Elemento donde se mostrará error del email
+            let mensajeEmail = document.getElementById('advertenciaEmail');
+            //Elemento donde se mostrará error de la edad
+            let mensajeEdad = document.getElementById('advertenciaEdad');
+            //Solo permite letras y espacios (nombre válido)
+            let nombreValido = /^[a-zA-Z\sñÑáéíóúÁÉÍÓÚ]+$/;
+            //Comprueba si el nombre cumple la expresión regular
+            let nombreCorrecto = nombreValido.test(nombre);
+            //Validación básica de correo electrónico
+            let correoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            //Verifica formato básico
+            let correoCorrecto = correoValido.test(email);
+            //No puede empezar ni terminar con punto o arroba
+            if (email.startsWith(".") ||email.endsWith(".") ||email.startsWith("@") ||email.endsWith("@")) {
+                correoCorrecto = false;
+            }
+            //Limpia mensajes anteriores
+            mensajeNombre.textContent = "";
+            mensajeEmail.textContent = "";
+            mensajeEdad.textContent = "";
+            //Aqui se guardan los errores detectados
+            let errores = {};
+
+            //Si el nombre está vacío
+            if (nombre === "") {
+                let error = "El nombre está vacío";
+                mensajeNombre.textContent = error;
+                errores.nombre = error;
+            } 
+            //Si el nombre tiene menos de 3 caracteres
+            else if (nombre.length < 3) {
+                let error = "El nombre debe contener mínimo tres caracteres";
+                mensajeNombre.textContent = error;
+                errores.nombre = error;
+            } 
+            //Si el nombre tiene numeros o simbolos
+            else if (nombreCorrecto === false) {
+                let error = "El nombre no debe contener números ni símbolos";
+                mensajeNombre.textContent = error;
+                errores.nombre = error;
+            }
+
+            //Si el email esta vacío
+            if (email === "") {
+                let error = "El correo está vacío";
+                mensajeEmail.textContent = error;
+                errores.email = error;
+            } 
+            //Si el email no cumple el formato válido
+            else if (correoCorrecto === false) {
+                let error = "El correo es inválido";
+                mensajeEmail.textContent = error;
+                errores.email = error;
+            }
+
+            //Si la edad está vacía
+            if (edad === "") {
+                let error = "La edad está vacía";
+                mensajeEdad.textContent = error;
+                errores.edad = error;
+            } 
+            else {
+                //Convierte la edad a número entero
+                let edadValida = Number(edad);
+                if (isNaN(edadValida)) {
+                    let error = "La edad debe ser un número válido";
+                    mensajeEdad.textContent = error;
+                    errores.edad = error;
+                } else if (edadValida < 0 || edadValida > 120) {
+                    let error = "Debes ingresar un número positivo y menor de 120";
+                    mensajeEdad.textContent = error;
+                    errores.edad = error;
+                } else if (edadValida >= 0 && edadValida < 13) {
+                    let error = "Debes tener supervisión de un adulto";
+                    mensajeEdad.textContent = error;
+                }
+            }
+
+            //Variable que indica si hay errores
+            let tieneErrores = false;
+
+            // Recorre el objeto errores
+            for (let clave in errores) {
+                tieneErrores = true;
+                break; // si encuentra uno, ya no sigue buscando
+            }
+
+            // Si no hay errores, el formulario es válido
+            if (!tieneErrores) {
+                alert("¡Formulario válido! Datos listos para enviar");
+            }
+
+            return errores;
+        }
+    </script>
+</body>
+</html>
+

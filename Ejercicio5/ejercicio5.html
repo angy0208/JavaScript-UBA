@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de Fundamentos JavaScript</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <header>
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link" aria-current="page" href="../index.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="../ejercicio1.html">Ejercicio 1</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="../ejercicio2.html">Ejercicio 2</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="../ejercicio3.html">Ejercicio 3</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="../Ejercicio4/ejercicio4.html">Ejercicio 4</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="ejercicio5.html">Ejercicio 5</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="../Ejercicio6/ejercicio6.html">Ejercicio 6</a>
+            </li>
+        </ul>
+    </header>
+    <main>
+        <div>
+            <a href="../index.html">Volver al inicio</a>
+        </div>
+        <p id="modo-actual" class="fw-bold text-muted">Modo: AUTOMATICO</p>
+        <hr>
+        <div class="mb-4">
+            <button class="btn btn-sm btn-success" onclick="modoAutomatico()">Automático</button>
+            <button class="btn btn-sm btn-danger" onclick="forzarEmergencia()">Emergencia</button>
+            <button class="btn btn-sm btn-primary" onclick="forzarPrioridad('NS')">Prioridad N-S</button>
+            <button class="btn btn-sm btn-warning" onclick="forzarPrioridad('EO')">Prioridad E-O</button>
+        </div>
+        <div class="mb-4">
+            <h4>Tiempo restante: <span id="contador" class="text-danger">0</span> segundos</h4>
+        </div>
+        <div class="mb-4">
+            <h5>Semáforo Norte-Sur: <span id="txt-ns" class="badge bg-secondary">---</span></h5>
+            <div class="d-flex gap-2 my-2">
+                <div id="ns-rojo" class="p-3 border rounded bg-secondary text-white small">Rojo</div>
+                <div id="ns-amarillo" class="p-3 border rounded bg-secondary text-dark small">Amarillo</div>
+                <div id="ns-verde" class="p-3 border rounded bg-secondary text-white small">Verde</div>
+            </div>
+        </div>
+        <div class="mb-4">
+            <h5>Semáforo Este-Oeste: <span id="txt-eo" class="badge bg-secondary">---</span></h5>
+            <div class="d-flex gap-2 my-2">
+                <div id="eo-rojo" class="p-3 border rounded bg-secondary text-white small">Rojo</div>
+                <div id="eo-amarillo" class="p-3 border rounded bg-secondary text-dark small">Amarillo</div>
+                <div id="eo-verde" class="p-3 border rounded bg-secondary text-white small">Verde</div>
+            </div>
+        </div>
+        <hr>
+        <h6>Historial de Eventos:</h6>
+        <div id="log" class="border p-2 bg-light font-monospace small" style="max-height: 120px; overflow-y: auto;">
+            <div>[Sistema] Esperando secuencia...</div>
+        </div>
+    </main>
+    <script src="codigo5.js"></script>
+</body>
+</html>
+
