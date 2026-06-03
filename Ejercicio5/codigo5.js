@@ -111,7 +111,6 @@ function modoAutomatico() {
     registrarLog("Modo Automático Inicializado.");
 }
 
-// CORRECCIÓN 2: Se cambió segundosEmergencia por ciclosEmergencia para que coincida con tu variable de arriba
 function forzarEmergencia() {
     modo = "EMERGENCIA";
     ciclosEmergencia = 0; 
